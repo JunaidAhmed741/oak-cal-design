@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-logo: "Jost", "Century Gothic", "Avenir Next", sans-serif;
+
+  --color-ink: #14100c;
+  --color-ink-2: #1c1711;
+  --color-ink-3: #261f17;
+  --color-cream: #faf6ee;
+  --color-sand: #efe6d6;
+  --color-oak: #ff9900;
+  --color-amber: #e8b323;
+  --color-lime: #b6c82a;
+  --color-ember: #e8502a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-ink);
+  color: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-oak);
+  color: var(--color-ink);
+}
+
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(250, 246, 238, 0.3);
+  color: transparent;
+}
+
+/* ---------- Illustration animation helpers ---------- */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.in .draw {
+  stroke-dashoffset: 0;
+}
+
+.grow-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.in .grow-bar {
+  transform: scaleY(1);
+}
+
+.fade-in-el {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.in .fade-in-el {
+  opacity: 1;
+}
+
+@keyframes scan-x {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(320px);
+  }
+}
+.scan-x {
+  animation: scan-x 4.2s linear infinite alternate;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 24s linear infinite;
+}
+.spin-rev {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 14s linear infinite reverse;
+}
+
+@keyframes ping-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping-ring 2.2s ease-out infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.float-y {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@keyframes drift-line {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+.drift {
+  stroke-dasharray: 4 8;
+  animation: drift-line 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
